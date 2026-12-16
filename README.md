@@ -14,3 +14,6 @@ La tabla guarda el contenido estructurado en JSONB y una revisión para evitar s
 
 ## Pruebas
 `npm test` ejecuta pruebas del renderizado, validación y API con un almacenamiento de prueba en memoria. Para verificar la conexión real, inicia el proceso con las variables de entorno y publica un cambio de prueba en /admin. La conectividad a la BD externa no estuvo disponible durante el desarrollo.
+
+## Coolify
+Crea una aplicación desde el repositorio GitHub, rama `main`, build pack **Dockerfile**, directorio base `/`, puerto **3000**. En Environment Variables configura `DATABASE_URL` con la URL PostgreSQL privada, `ADMIN_PASSWORD` con una nueva contraseña, `COOKIE_SECURE=true` y (opcional) `HOST=0.0.0.0`. Habilita el dominio HTTPS de Coolify. La comprobación de salud consulta `/health` y devuelve HTTP 200 solo cuando la BD responde. Despliega y entra en `https://tu-dominio/admin`. En Coolify no necesitas subir un archivo .env ni publicar las credenciales en GitHub.

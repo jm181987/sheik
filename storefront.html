@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="{{f3}}" />
+<title>{{f1}}</title>
+<meta name="description" content="{{f2}}" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --black:#0a0908; --black2:#12100d; --card:#1b1712; --card2:#26201a;
+  --gold:#f2c230; --gold2:#d99a16; --gold-soft:#ffe9a8; --ink:#fff8ea; --muted:#d9c9a9;
+  --line:#3d3222; --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.55);
+  --header-h:78px;
+  --pad:clamp(16px,4vw,56px);
+  --safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--black);color:var(--ink);line-height:1.55;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;height:auto;display:block}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Bricolage Grotesque","Manrope",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.015em}
+.wrap{width:100%;max-width:1480px;margin-inline:auto;padding-inline:var(--pad)}
+section{padding:clamp(52px,7vw,96px) 0}
+section[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
+.eyebrow{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin:0}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,44px)}
+.sec-head h2{font-size:clamp(2.1rem,5.2vw,3.6rem);font-weight:800;margin-top:10px}
+.sec-head p{color:var(--muted);margin:0;font-size:clamp(1rem,1.4vw,1.15rem);max-width:560px}
+@media(min-width:900px){
+  .sec-head{grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);align-items:end}
+  .sec-head>p{justify-self:end;padding-bottom:8px}
+}
+.gold-text{background:linear-gradient(92deg,var(--gold-soft),var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+svg.ic{width:22px;height:22px;flex:none}
+
+/* buttons: 54-62px everywhere */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:999px;border:2px solid transparent;font-size:1.05rem;font-weight:800;text-decoration:none;text-align:center;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-soft),var(--gold) 55%,var(--gold2));color:#241a02;box-shadow:0 12px 30px rgba(242,194,48,.32)}
+.btn-gold:hover{box-shadow:0 16px 38px rgba(242,194,48,.45)}
+.btn-outline{background:rgba(242,194,48,.06);color:var(--gold-soft);border-color:var(--gold)}
+.btn-outline:hover{background:rgba(242,194,48,.16)}
+.btn-dark{background:var(--card2);color:var(--ink);border-color:var(--line)}
+.btn-dark:hover{border-color:var(--gold2)}
+
+/* ---------- INTRO POPUP ---------- */
+#intro{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
+  background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(242,194,48,.38) 0%,transparent 60%),linear-gradient(165deg,#241b08 0%,#0a0908 55%,#000 100%);
+  transition:opacity .45s ease,visibility .45s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{animation:introPop .7s cubic-bezier(.2,1.4,.4,1) both;max-width:440px;width:100%}
+@keyframes introPop{from{opacity:0;transform:scale(.82) translateY(26px)}to{opacity:1;transform:none}}
+.intro-logo-wrap{position:relative;width:min(248px,64vw);aspect-ratio:1;margin:0 auto}
+.intro-logo-wrap::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,var(--gold) 26%,transparent 38% 58%,var(--gold-soft) 68%,transparent 80%);animation:spin 3.2s linear infinite;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro-logo{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:0 0 0 10px rgba(242,194,48,.14),0 24px 60px rgba(0,0,0,.7)}
+.intro-name{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2.2rem,9vw,3.1rem);font-weight:800;margin:26px 0 4px;line-height:1}
+.intro-sub{color:var(--muted);font-weight:700;margin:0 0 16px}
+.intro-prices{display:flex;gap:10px;justify-content:center;margin:0 0 26px;flex-wrap:wrap}
+.intro-prices span{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241a02;font-weight:800;font-size:1.15rem;padding:8px 20px;border-radius:999px}
+#introClose{min-height:58px;width:100%;max-width:330px}
+.intro-bar{height:4px;max-width:330px;margin:18px auto 0;border-radius:99px;background:rgba(255,233,168,.18);overflow:hidden}
+.intro-bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;animation:introBar 2.4s linear forwards}
+@keyframes introBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ---------- HEADER ---------- */
+header{position:sticky;top:0;z-index:120;background:rgba(10,9,8,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:clamp(12px,2.5vw,36px);min-height:var(--header-h);padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none;transition:transform .3s ease}
+.brand:hover img{transform:rotate(-6deg) scale(1.05)}
+.brand-name{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.14rem;line-height:1.1;white-space:nowrap}
+.brand-sub{display:block;color:var(--gold);font-weight:800;font-size:.8rem;white-space:nowrap}
+.main-nav{display:none;gap:6px;margin-inline:auto}
+.main-nav a{text-decoration:none;font-weight:800;color:var(--muted);padding:14px 18px;border-radius:999px;min-height:52px;display:inline-flex;align-items:center;transition:color .18s,background .18s}
+.main-nav a:hover{color:var(--gold-soft);background:rgba(242,194,48,.1)}
+.header-actions{display:flex;gap:10px;flex:none;margin-left:auto}
+.main-nav + .header-actions{margin-left:0}
+.header-actions .btn{min-height:54px;padding:12px 22px;font-size:1rem}
+@media(min-width:1024px){.main-nav{display:flex}}
+@media(max-width:640px){
+  :root{--header-h:72px}
+  .header-actions .btn-ig{display:none}
+  .brand img{width:48px;height:48px}
+  .brand-name{font-size:1.02rem}
+  .brand-sub{font-size:.72rem;white-space:normal;line-height:1.2;max-width:132px}
+  .header-actions .btn{padding:12px 16px}
+}
+
+/* ---------- HERO (full-bleed) ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(ellipse 60% 50% at 88% 0%,rgba(242,194,48,.28),transparent 60%),
+  radial-gradient(ellipse 45% 40% at 0% 100%,rgba(217,154,22,.16),transparent 60%),
+  linear-gradient(160deg,#1d1608 0%,#0a0908 58%,#000 100%)}
+.hero-grid{display:grid;align-items:stretch}
+.hero-visual{position:relative;order:-1;min-height:54svh}
+.hero-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;animation:heroZoom 14s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 34%,rgba(10,9,8,.55) 78%,var(--black) 100%)}
+.hero-badge{position:absolute;z-index:2;left:var(--pad);bottom:18px;display:flex;align-items:center;gap:12px;background:rgba(10,9,8,.72);backdrop-filter:blur(10px);border:1px solid rgba(242,194,48,.55);border-radius:999px;padding:8px 20px 8px 8px;font-weight:800}
+.hero-badge img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.hero-badge small{display:block;color:var(--gold);font-size:.78rem;line-height:1.2}
+.hero-copy{position:relative;z-index:2;padding:8px var(--pad) clamp(44px,6vw,72px);max-width:1480px;margin-inline:auto;width:100%;animation:riseIn .8s cubic-bezier(.2,1,.3,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(2.7rem,9vw,5.4rem);font-weight:800;margin:12px 0 16px}
+.hero-lead{font-size:clamp(1.08rem,1.7vw,1.3rem);color:var(--muted);margin:0 0 24px;max-width:600px}
+.hero-lead strong{color:var(--ink)}
+.price-bands{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}
+.price-bands span{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241a02;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.25rem,2.4vw,1.7rem);padding:10px 26px;border-radius:999px;box-shadow:0 10px 26px rgba(242,194,48,.35);animation:floaty 3.6s ease-in-out infinite}
+.price-bands span:nth-child(2){animation-delay:.5s}
+.price-bands span:nth-child(3){animation-delay:1s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero-ctas{display:grid;gap:12px;max-width:560px}
+.hero-ctas .btn{min-height:62px;font-size:1.12rem;width:100%}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:24px 0 0;color:var(--muted);font-weight:700}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{color:var(--gold)}
+@media(min-width:560px){.hero-ctas{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){
+  .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);min-height:min(820px,calc(100svh - var(--header-h)))}
+  .hero-visual{order:2;min-height:0}
+  .hero-visual::after{background:linear-gradient(90deg,var(--black) 0%,transparent 26%),linear-gradient(180deg,rgba(0,0,0,.22),transparent 40%,rgba(10,9,8,.45) 100%)}
+  .hero-badge{left:auto;right:28px;bottom:28px}
+  .hero-copy{order:1;align-self:center;padding:clamp(48px,6vw,88px) clamp(28px,4vw,64px) clamp(48px,6vw,88px) max(var(--pad),calc((100vw - 1480px)/2 + var(--pad)));max-width:none;margin:0}
+  .hero-ctas{max-width:600px}
+}
+
+/* ---------- MARQUEE (full-bleed) ---------- */
+.marquee{overflow:hidden;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold-soft),var(--gold),var(--gold2));color:#241a02;border-block:2px solid #241a02}
+.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.05rem,2vw,1.35rem);padding:14px 0;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- CATEGORIES ---------- */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px)}
+.cat-card{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);padding:0;text-align:left;color:var(--ink);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.cat-card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.2,1,.3,1)}
+.cat-card:hover,.cat-card:focus-visible{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.cat-card:hover img{transform:scale(1.08)}
+.cat-card .cat-label{position:absolute;left:0;right:0;bottom:0;padding:52px 18px 18px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.93) 62%);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.15}
+.cat-card .cat-label small{display:block;color:var(--gold-soft);font-family:"Manrope",sans-serif;font-weight:700;font-size:.88rem;margin-top:5px}
+.cat-card .cat-arrow{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;background:rgba(10,9,8,.65);border:1px solid rgba(242,194,48,.6);display:flex;align-items:center;justify-content:center;color:var(--gold-soft);transition:background .25s,transform .25s}
+.cat-card:hover .cat-arrow{background:var(--gold);color:#241a02;transform:rotate(45deg)}
+.cat-card:last-child{grid-column:span 2}
+.cat-card:last-child img{aspect-ratio:16/8}
+@media(min-width:900px){
+  .cat-grid{grid-template-columns:repeat(5,1fr)}
+  .cat-card img,.cat-card:last-child img{aspect-ratio:auto;height:clamp(380px,34vw,520px)}
+  .cat-card:last-child{grid-column:auto}
+}
+
+/* ---------- SHOP (full-bleed band) ---------- */
+.shop{background:
+  radial-gradient(ellipse 55% 45% at 100% 0%,rgba(242,194,48,.14),transparent 60%),
+  linear-gradient(180deg,var(--black2),var(--black))}
+.ref-note{display:flex;gap:12px;align-items:flex-start;background:rgba(242,194,48,.1);border:1px solid rgba(242,194,48,.45);border-radius:16px;padding:16px 18px;margin:0 0 24px;color:var(--gold-soft);font-weight:700}
+.ref-note svg{color:var(--gold);margin-top:2px}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px}
+.filter-btn{min-height:56px;padding:12px 6px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:clamp(.88rem,2.6vw,1rem);transition:transform .18s,background .18s,border-color .18s,color .18s}
+.filter-btn:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.filter-btn[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241a02;border-color:var(--gold);box-shadow:0 10px 24px rgba(242,194,48,.3)}
+@media(min-width:860px){
+  .filters{display:flex;flex-wrap:wrap;position:sticky;top:calc(var(--header-h) + 12px);z-index:60;background:rgba(14,12,9,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:8px}
+  .filter-btn{flex:1;padding-inline:18px}
+}
+.product-grid{display:grid;grid-template-columns:1fr;gap:clamp(16px,2vw,28px)}
+@media(min-width:560px){.product-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.product-grid{grid-template-columns:repeat(3,1fr)}}
+.product{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s,box-shadow .25s;animation:cardIn .55s cubic-bezier(.2,1,.3,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.product:hover{border-color:rgba(242,194,48,.75);transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.product-media{position:relative;overflow:hidden}
+.product-media img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 26%;transition:transform .6s cubic-bezier(.2,1,.3,1)}
+.product:hover .product-media img{transform:scale(1.07)}
+.product-media .band{position:absolute;top:14px;left:14px;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241a02;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;padding:6px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+@media(min-width:560px){.product-media img{aspect-ratio:4/3}}
+.product-body{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.product-cat{color:var(--gold);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.product h3{font-size:clamp(1.25rem,2vw,1.5rem);font-weight:800}
+.product p{color:var(--muted);margin:0;flex:1}
+.product-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.product-price .price{font-family:"Bricolage Grotesque",sans-serif;font-size:1.9rem;font-weight:800;color:var(--gold)}
+.product-price .ref{color:var(--muted);font-size:.86rem;font-weight:700}
+.add-btn{width:100%;min-height:60px;margin-top:10px;font-size:1.06rem}
+.empty-msg{color:var(--muted);font-weight:700;text-align:center;padding:34px 0}
+
+/* ---------- CARD BANNER ---------- */
+.card-banner{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 130% at 92% 0%,rgba(242,194,48,.4),transparent 55%),linear-gradient(150deg,#2c2110,#100d09 72%);border:1px solid rgba(242,194,48,.55);border-radius:30px;padding:clamp(30px,4.5vw,60px);display:grid;gap:24px;align-items:center}
+.card-banner::after{content:"SHEIK BLACK";position:absolute;right:-8px;bottom:-.32em;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(3.4rem,9vw,8rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(242,194,48,.28);pointer-events:none;white-space:nowrap}
+.card-banner h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;max-width:640px}
+.card-banner p{color:var(--muted);margin:14px 0 0;font-size:clamp(1rem,1.5vw,1.15rem);max-width:560px}
+.card-banner .btn{width:100%;min-height:62px;position:relative;z-index:1}
+@media(min-width:900px){.card-banner{grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr)}}
+
+/* ---------- GALLERY ---------- */
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px)}
+@media(min-width:700px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.gallery-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1380px){.gallery-grid{grid-template-columns:repeat(6,1fr)}}
+.gallery-grid a{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:block;transition:border-color .25s,transform .25s}
+.gallery-grid a:hover{border-color:var(--gold);transform:translateY(-4px)}
+.gallery-grid img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s cubic-bezier(.2,1,.3,1)}
+.gallery-grid a:hover img{transform:scale(1.09)}
+.gallery-grid .g-label{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.92));font-weight:800;font-size:.98rem;line-height:1.25}
+
+/* ---------- CONTACT / FOOTER ---------- */
+.contact-grid{display:grid;gap:clamp(14px,1.8vw,24px)}
+@media(min-width:860px){.contact-grid{grid-template-columns:repeat(3,1fr)}}
+.contact-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,2.6vw,34px);transition:border-color .25s,transform .25s}
+.contact-card:hover{border-color:rgba(242,194,48,.7);transform:translateY(-4px)}
+.contact-card .c-icon{width:58px;height:58px;border-radius:18px;background:rgba(242,194,48,.14);border:1px solid rgba(242,194,48,.5);display:flex;align-items:center;justify-content:center;color:var(--gold);margin-bottom:16px}
+.contact-card .c-icon svg{width:28px;height:28px}
+.contact-card h3{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.contact-card p{color:var(--muted);margin:0 0 20px}
+.contact-card .btn{width:100%;min-height:58px}
+footer{border-top:1px solid var(--line);background:var(--black2);padding:clamp(40px,5vw,64px) 0 calc(120px + var(--safe-bottom));color:var(--muted)}
+.footer-in{display:grid;gap:26px;align-items:center;text-align:center;justify-items:center}
+footer img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+footer p{margin:5px 0}
+.footer-name{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:800;color:var(--ink)}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.footer-links a{text-decoration:none;font-weight:800;color:var(--gold-soft);border:1px solid var(--line);border-radius:999px;padding:13px 22px;min-height:52px;display:inline-flex;align-items:center;transition:border-color .2s,background .2s}
+.footer-links a:hover{border-color:var(--gold);background:rgba(242,194,48,.1)}
+@media(min-width:900px){
+  footer{padding-bottom:56px}
+  .footer-in{grid-template-columns:auto 1fr auto;text-align:left;justify-items:start}
+  .footer-links{justify-content:flex-end}
+}
+
+/* ---------- MOBILE BOTTOM BAR + FAB ---------- */
+#bottomBar{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--safe-bottom));z-index:150;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;background:rgba(16,13,10,.92);backdrop-filter:blur(14px);border:1px solid rgba(242,194,48,.5);border-radius:22px;padding:8px;box-shadow:0 18px 44px rgba(0,0,0,.65)}
+#bottomBar a,#bottomBar button{min-height:56px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:.98rem;text-decoration:none;border:none;background:transparent;color:var(--ink)}
+#bottomBar .bb-cart{background:linear-gradient(180deg,var(--gold-soft),var(--gold) 55%,var(--gold2));color:#241a02}
+#bottomBar svg{width:20px;height:20px}
+#cartFab{display:none}
+@media(min-width:900px){
+  #bottomBar{display:none}
+  #cartFab{display:inline-flex;align-items:center;gap:10px;position:fixed;right:28px;bottom:calc(28px + var(--safe-bottom));z-index:150;min-height:62px;padding:16px 28px;border-radius:999px;border:none;background:linear-gradient(180deg,var(--gold-soft),var(--gold) 55%,var(--gold2));color:#241a02;font-weight:800;font-size:1.08rem;box-shadow:0 16px 38px rgba(0,0,0,.6);transition:transform .18s,box-shadow .18s}
+  #cartFab:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(242,194,48,.4)}
+}
+.count-pill{background:#241a02;color:var(--gold-soft);border-radius:999px;min-width:30px;padding:2px 9px;text-align:center;font-weight:800}
+.count-pill.light{background:rgba(36,26,2,.16);color:#241a02}
+
+/* ---------- CART DRAWER ---------- */
+#cartOverlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.3s}
+#cartOverlay.open{opacity:1;visibility:visible}
+#cartDrawer{position:fixed;top:0;right:0;bottom:0;z-index:210;width:min(470px,100vw);background:var(--black2);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .38s cubic-bezier(.2,1,.3,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.55)}
+#cartDrawer.open{transform:none}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid var(--line)}
+.cart-head h2{font-size:1.55rem;font-weight:800}
+.icon-btn{width:54px;height:54px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,transform .2s}
+.icon-btn:hover{border-color:var(--gold);transform:rotate(90deg)}
+.cart-items{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
+.cart-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;animation:cardIn .4s ease both}
+.cart-item-top{display:flex;gap:13px;align-items:center}
+.cart-item img{width:68px;height:68px;border-radius:13px;object-fit:cover;flex:none}
+.cart-item h3{font-size:1.05rem;font-weight:800;line-height:1.25}
+.cart-item .ci-price{color:var(--gold);font-weight:800;font-size:1.1rem}
+.ci-unit{color:var(--muted);font-size:.88rem}
+.qty-row{display:flex;align-items:center;gap:10px;margin-top:13px}
+.qty-btn{width:54px;height:54px;flex:none;border-radius:15px;border:2px solid var(--gold);background:transparent;color:var(--gold-soft);font-size:1.45rem;font-weight:800;transition:background .18s}
+.qty-btn:hover{background:rgba(242,194,48,.16)}
+.qty-num{min-width:44px;text-align:center;font-size:1.25rem;font-weight:800}
+.remove-btn{flex:1;min-height:54px;border-radius:15px;border:2px solid var(--line);background:var(--card2);color:var(--ink);font-weight:800;font-size:1rem}
+.cart-foot{padding:20px 20px calc(20px + var(--safe-bottom));border-top:1px solid var(--line);display:grid;gap:13px;background:var(--black2)}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:1.12rem;font-weight:800}
+.cart-total .total-price{color:var(--gold);font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;font-weight:800}
+.cart-foot .btn{width:100%;min-height:62px}
+.cart-hint{color:var(--muted);font-size:.93rem;margin:0;text-align:center}
+.cart-empty{color:var(--muted);text-align:center;font-weight:700;padding:40px 12px}
+.cart-empty svg{width:52px;height:52px;color:var(--gold2);margin:0 auto 14px;display:block}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(104px + var(--safe-bottom));z-index:190;max-width:560px;margin-inline:auto;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241a02;font-weight:800;text-align:center;padding:17px 20px;border-radius:18px;opacity:0;visibility:hidden;transform:translateY(14px);transition:.32s cubic-bezier(.2,1,.3,1);box-shadow:var(--shadow)}
+#toast.show{opacity:1;visibility:visible;transform:none}
+@media(min-width:900px){#toast{bottom:calc(108px + var(--safe-bottom))}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO POPUP: logo real, fecha sozinha -->
+<div id="intro" role="dialog" aria-label="Sheik Biju Livramento">
+  <div class="intro-inner">
+    <div class="intro-logo-wrap"><img class="intro-logo" src="{{f3}}" alt="{{f4}}" /></div>
+    <p class="intro-name">{{f5}} <span class="gold-text">{{f6}}</span></p>
+    <p class="intro-sub">{{f7}}</p>
+    <div class="intro-prices"><span>{{f8}}</span><span>{{f9}}</span><span>{{f10}}</span></div>
+    <button id="introClose" class="btn btn-gold" type="button">{{f11}}</button>
+    <div class="intro-bar" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="{{f12}}" aria-label="Sheik Biju Livramento — início">
+      <img src="{{f3}}" alt="" />
+      <span>
+        <span class="brand-name">{{f13}}</span>
+        <span class="brand-sub">{{f14}}</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Seções da página">
+      <a href="{{f15}}">{{f16}}</a>
+      <a href="{{f17}}">{{f18}}</a>
+      <a href="{{f19}}">{{f20}}</a>
+      <a href="{{f21}}">{{f22}}</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-outline btn-ig" href="{{f23}}" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        {{f24}}
+      </a>
+      <button class="btn btn-gold" type="button" data-open-cart>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+        {{f25}} <span class="count-pill light" data-cart-count>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO full-bleed -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{{f26}}</p>
+        <h1>{{f27}} <span class="gold-text">{{f28}}</span> {{f29}}</h1>
+        <p class="hero-lead">{{f30}} <strong>{{f31}}</strong> {{f32}}</p>
+        <div class="price-bands" aria-label="Faixas de preço da loja"><span>{{f33}}</span><span>{{f34}}</span><span>{{f35}}</span></div>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="{{f17}}">{{f36}}
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-outline" href="{{f23}}" target="_blank" rel="noopener">{{f37}}</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>{{f38}}</span>
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>{{f39}}</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="{{f40}}" alt="{{f41}}" />
+        <div class="hero-badge">
+          <img src="{{f3}}" alt="" />
+          <span>{{f42}}<small>{{f43}}</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE full-bleed -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>{{f44}}</span>
+      <span>{{f45}}</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIAS -->
+  <section id="categorias">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">{{f46}}</p>
+          <h2>{{f47}} <span class="gold-text">{{f48}}</span>{{f49}}</h2>
+        </div>
+        <p>{{f50}}</p>
+      </div>
+      <div class="cat-grid">{{CATEGORIES}}
+      </div>
+    </div>
+  </section>
+
+  <!-- LOJA -->
+  <section id="loja" class="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">{{f51}}</p>
+          <h2>{{f52}} <span class="gold-text">{{f53}}</span></h2>
+        </div>
+        <p>{{f54}}</p>
+      </div>
+      <p class="ref-note">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>{{f55}} <strong>{{f56}}</strong> {{f57}}</span>
+      </p>
+      <div class="filters" role="group" aria-label="Filtrar produtos por categoria">{{FILTERS}}
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-msg" id="emptyMsg" hidden>{{f58}}</p>
+    </div>
+  </section>
+
+  <!-- CARTÃO SHEIK BLACK -->
+  <section id="cartao">
+    <div class="wrap">
+      <div class="card-banner">
+        <div>
+          <p class="eyebrow">{{f59}}</p>
+          <h2>{{f60}} <span class="gold-text">{{f61}}</span></h2>
+          <p>{{f62}}</p>
+        </div>
+        <a class="btn btn-gold" href="{{f63}}" target="_blank" rel="noopener">{{f64}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">{{f65}}</p>
+          <h2>{{f66}} <span class="gold-text">{{f67}}</span></h2>
+        </div>
+        <p>{{f68}}</p>
+      </div>
+      <div class="gallery-grid">{{GALLERY}}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">{{f69}}</p>
+          <h2>{{f70}} <span class="gold-text">{{f71}}</span> {{f72}}</h2>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3>{{f73}}</h3>
+          <p>{{f74}}<br />{{f75}}</p>
+          <a class="btn btn-dark" href="{{f76}}" target="_blank" rel="noopener">{{f77}}</a>
+        </div>
+        <div class="contact-card">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></div>
+          <h3>{{f78}}</h3>
+          <p>{{f79}}<br /><strong>{{f80}}</strong></p>
+          <a class="btn btn-gold" href="{{f23}}" target="_blank" rel="noopener">{{f81}}</a>
+        </div>
+        <div class="contact-card">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></div>
+          <h3>{{f82}}</h3>
+          <p>{{f83}}</p>
+          <a class="btn btn-outline" href="{{f63}}" target="_blank" rel="noopener">{{f84}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <img src="{{f3}}" alt="{{f85}}" />
+    <div>
+      <p class="footer-name">{{f86}}</p>
+      <p>{{f87}}</p>
+    </div>
+    <nav class="footer-links" aria-label="Links da loja">
+      <a href="{{f17}}">{{f88}}</a>
+      <a href="{{f23}}" target="_blank" rel="noopener">{{f89}}</a>
+      <a href="{{f63}}" target="_blank" rel="noopener">{{f90}}</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Barra inferior no móvil / botão flutuante no desktop -->
+<nav id="bottomBar" aria-label="Ações rápidas">
+  <a href="{{f17}}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    {{f91}}
+  </a>
+  <a href="{{f23}}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+    {{f92}}
+  </a>
+  <button class="bb-cart" type="button" data-open-cart>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+    {{f93}} <span class="count-pill light" data-cart-count>0</span>
+  </button>
+</nav>
+<button id="cartFab" type="button" data-open-cart>
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+  {{f94}} <span class="count-pill light" data-cart-count>0</span>
+</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="cartOverlay"></div>
+<aside id="cartDrawer" aria-label="Sua sacola" aria-hidden="true">
+  <div class="cart-head">
+    <h2>{{f95}}</h2>
+    <button class="icon-btn" type="button" id="cartClose" aria-label="Fechar sacola">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>{{f96}}</span><span class="total-price" id="cartTotal">{{f97}}</span></div>
+    <button class="btn btn-gold" type="button" id="checkoutBtn">{{f98}}</button>
+    <p class="cart-hint">{{f99}}</p>
+  </div>
+</aside>
+
+<script>
+{{DATA}}
+
+/* ============================================================
+   LISTA ÚNICA DE PRODUTOS (substituível)
+   Produtos de preenchimento da página demonstrativa.
+   Preços DE REFERÊNCIA nas faixas R$10 / R$20 / R$30 da loja.
+   Para trocar o catálogo, edite só esta lista.
+   ============================================================ */
+const PRODUCTS = SITE_PRODUCTS;
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid = document.getElementById("productGrid");
+const emptyMsg = document.getElementById("emptyMsg");
+const cart = new Map(); // id -> qty
+const money = v => "R$ " + v.toFixed(2).replace(".", ",");
+
+function renderProducts(filter){
+  const items = PRODUCTS.filter(p => filter === "todos" || p.cat === filter);
+  grid.innerHTML = items.map((p, i) => `
+    <article class="product" style="animation-delay:${Math.min(i, 8) * 60}ms">
+      <div class="product-media">
+        <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" />
+        <span class="band">R$${p.price}</span>
+      </div>
+      <div class="product-body">
+        <span class="product-cat">${esc(p.catLabel)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="product-price"><span class="price">${money(p.price)}</span><span class="ref">${esc(SITE_MESSAGES.msg0)}</span></div>
+        <button class="btn btn-gold add-btn" type="button" data-add="${esc(p.id)}">${esc(SITE_MESSAGES.msg1)}</button>
+      </div>
+    </article>`).join("");
+  emptyMsg.hidden = items.length > 0;
+}
+renderProducts("todos");
+
+function setFilter(filter){
+  document.querySelectorAll("[data-filter]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+  renderProducts(filter);
+}
+document.querySelectorAll("[data-filter]").forEach(b =>
+  b.addEventListener("click", () => setFilter(b.dataset.filter)));
+document.querySelectorAll("[data-cat-link]").forEach(b =>
+  b.addEventListener("click", () => {
+    setFilter(b.dataset.catLink);
+    document.getElementById("loja").scrollIntoView({ behavior:"smooth" });
+  }));
+
+/* ---------- sacola ---------- */
+const drawer = document.getElementById("cartDrawer");
+const overlay = document.getElementById("cartOverlay");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const toast = document.getElementById("toast");
+let toastTimer;
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+function cartCount(){ let n = 0; cart.forEach(q => n += q); return n; }
+function cartSum(){ let s = 0; cart.forEach((q,id) => { const p = PRODUCTS.find(x => x.id === id); if(p) s += p.price * q; }); return s; }
+
+function renderCart(){
+  document.querySelectorAll("[data-cart-count]").forEach(el => el.textContent = cartCount());
+  cartTotal.textContent = money(cartSum());
+  if(cart.size === 0){
+    cartItems.innerHTML = `<div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+      ${esc(SITE_MESSAGES.msg2)}<br />${esc(SITE_MESSAGES.msg3)}</div>`;
+    return;
+  }
+  cartItems.innerHTML = [...cart.entries()].map(([id,qty]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return `
+    <div class="cart-item">
+      <div class="cart-item-top">
+        <img src="${esc(p.img)}" alt="" />
+        <div><h3>${esc(p.name)}</h3><span class="ci-price">${money(p.price * qty)}</span>
+        <div class="ci-unit">${money(p.price)} ${esc(SITE_MESSAGES.msg4)}</div></div>
+      </div>
+      <div class="qty-row">
+        <button class="qty-btn" type="button" data-dec="${esc(id)}" aria-label="${esc(SITE_MESSAGES.msg5)} ${esc(p.name)}">−</button>
+        <span class="qty-num" aria-label="${esc(SITE_MESSAGES.msg7)}">${qty}</span>
+        <button class="qty-btn" type="button" data-inc="${esc(id)}" aria-label="${esc(SITE_MESSAGES.msg6)} ${esc(p.name)}">+</button>
+        <button class="remove-btn" type="button" data-remove="${esc(id)}">${esc(SITE_MESSAGES.msg8)}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+renderCart();
+
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if(add){
+    cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1);
+    renderCart();
+    const p = PRODUCTS.find(x => x.id === add.dataset.add);
+    showToast(SITE_MESSAGES.msg9 + p.name);
+    return;
+  }
+  const inc = e.target.closest("[data-inc]");
+  if(inc){ cart.set(inc.dataset.inc, cart.get(inc.dataset.inc) + 1); renderCart(); return; }
+  const dec = e.target.closest("[data-dec]");
+  if(dec){
+    const q = cart.get(dec.dataset.dec) - 1;
+    if(q <= 0) cart.delete(dec.dataset.dec); else cart.set(dec.dataset.dec, q);
+    renderCart(); return;
+  }
+  const rem = e.target.closest("[data-remove]");
+  if(rem){ cart.delete(rem.dataset.remove); renderCart(); return; }
+  if(e.target.closest("[data-open-cart]")) openCart();
+});
+
+function openCart(){
+  drawer.classList.add("open"); overlay.classList.add("open");
+  drawer.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("cartClose").focus({ preventScroll:true });
+}
+function closeCart(){
+  drawer.classList.remove("open"); overlay.classList.remove("open");
+  drawer.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+}
+document.getElementById("cartClose").addEventListener("click", closeCart);
+overlay.addEventListener("click", closeCart);
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeCart(); hideIntro(); } });
+
+document.getElementById("checkoutBtn").addEventListener("click", async () => {
+  if(cart.size === 0){ showToast(SITE_MESSAGES.msg2); return; }
+  const lines = [SITE_MESSAGES.msg10, ""];
+  cart.forEach((qty,id) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    lines.push(`• ${qty}x ${p.name} — ${money(p.price * qty)} ${SITE_MESSAGES.msg15}`);
+  });
+  lines.push("", SITE_MESSAGES.msg11 + money(cartSum()));
+  lines.push(SITE_MESSAGES.msg12);
+  const text = lines.join("\n");
+  let copied = false;
+  try{ await navigator.clipboard.writeText(text); copied = true; }
+  catch(_){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ copied = document.execCommand("copy"); }catch(__){}
+    ta.remove();
+  }
+  showToast(copied ? SITE_MESSAGES.msg13 : SITE_MESSAGES.msg14);
+  window.open(SITE_CHECKOUT, "_blank", "noopener");
+});
+
+/* ---------- intro popup ---------- */
+const intro = document.getElementById("intro");
+function hideIntro(){ intro.classList.add("hide"); }
+document.getElementById("introClose").addEventListener("click", hideIntro);
+intro.addEventListener("click", e => { if(e.target === intro) hideIntro(); });
+setTimeout(hideIntro, 2400);
+</script>
+</body>
+</html>
