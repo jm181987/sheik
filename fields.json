@@ -3,299 +3,299 @@
     "key": "f1",
     "group": "General",
     "type": "text",
-    "label": "Título de la página"
+    "label": "Título da página"
   },
   {
     "key": "f2",
     "group": "General",
     "type": "text",
-    "label": "Descripción SEO"
+    "label": "Descrição SEO"
   },
   {
     "key": "f3",
     "group": "General",
     "type": "image",
-    "label": "Logotipo / icono"
+    "label": "Logotipo / ícone"
   },
   {
     "key": "f4",
-    "group": "Bienvenida",
+    "group": "Boas-vindas",
     "type": "text",
-    "label": "Texto alternativo de imagen"
+    "label": "Texto alternativo da imagem"
   },
   {
     "key": "f5",
-    "group": "Bienvenida",
+    "group": "Boas-vindas",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f6",
-    "group": "Bienvenida",
+    "group": "Boas-vindas",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f7",
-    "group": "Bienvenida",
+    "group": "Boas-vindas",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f8",
-    "group": "Bienvenida",
+    "group": "Boas-vindas",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f9",
-    "group": "Bienvenida",
+    "group": "Boas-vindas",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f10",
-    "group": "Bienvenida",
+    "group": "Boas-vindas",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f11",
-    "group": "Bienvenida",
+    "group": "Boas-vindas",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f12",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "link",
     "label": "Destino: #inicio"
   },
   {
     "key": "f13",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f14",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f15",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "link",
     "label": "Destino: #categorias"
   },
   {
     "key": "f16",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f17",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "link",
     "label": "Destino: #loja"
   },
   {
     "key": "f18",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f19",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "link",
     "label": "Destino: #galeria"
   },
   {
     "key": "f20",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f21",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "link",
     "label": "Destino: #contato"
   },
   {
     "key": "f22",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f23",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "link",
     "label": "Destino: https://www.instagram.com/sheik.livramento/"
   },
   {
     "key": "f24",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f25",
-    "group": "Cabecera y navegación",
+    "group": "Cabeçalho e navegação",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f26",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f27",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f28",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f29",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f30",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f31",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f32",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f33",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f34",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f35",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f36",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f37",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f38",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f39",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f40",
-    "group": "Portada",
+    "group": "Capa",
     "type": "image",
-    "label": "Imagen de Portada"
+    "label": "Imagem de capa"
   },
   {
     "key": "f41",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
-    "label": "Texto alternativo de imagen"
+    "label": "Texto alternativo da imagem"
   },
   {
     "key": "f42",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f43",
-    "group": "Portada",
+    "group": "Capa",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f44",
-    "group": "Franja promocional",
+    "group": "Faixa promocional",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f45",
-    "group": "Franja promocional",
+    "group": "Faixa promocional",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f46",
-    "group": "Categorías",
+    "group": "Categorias",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f47",
-    "group": "Categorías",
+    "group": "Categorias",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f48",
-    "group": "Categorías",
+    "group": "Categorias",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f49",
-    "group": "Categorías",
+    "group": "Categorias",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f50",
-    "group": "Categorías",
+    "group": "Categorias",
     "type": "text",
     "label": "Texto"
   },
@@ -349,344 +349,344 @@
   },
   {
     "key": "f59",
-    "group": "Tarjeta Sheik Black",
+    "group": "Cartão Sheik Black",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f60",
-    "group": "Tarjeta Sheik Black",
+    "group": "Cartão Sheik Black",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f61",
-    "group": "Tarjeta Sheik Black",
+    "group": "Cartão Sheik Black",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f62",
-    "group": "Tarjeta Sheik Black",
+    "group": "Cartão Sheik Black",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f63",
-    "group": "Tarjeta Sheik Black",
+    "group": "Cartão Sheik Black",
     "type": "link",
     "label": "Destino: http://meucartao.senff.com.br/sheikblack"
   },
   {
     "key": "f64",
-    "group": "Tarjeta Sheik Black",
+    "group": "Cartão Sheik Black",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f65",
-    "group": "Galería",
+    "group": "Galeria",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f66",
-    "group": "Galería",
+    "group": "Galeria",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f67",
-    "group": "Galería",
+    "group": "Galeria",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f68",
-    "group": "Galería",
+    "group": "Galeria",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f69",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f70",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f71",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f72",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f73",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f74",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f75",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f76",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "link",
     "label": "Destino: https://www.google.com/maps/search/?api=1&query=Rua+dos+Andradas+176+Santana+do+Livramento"
   },
   {
     "key": "f77",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f78",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f79",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f80",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f81",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f82",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f83",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f84",
-    "group": "Contacto",
+    "group": "Contato",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f85",
-    "group": "Pie de página",
+    "group": "Rodapé",
     "type": "text",
-    "label": "Texto alternativo de imagen"
+    "label": "Texto alternativo da imagem"
   },
   {
     "key": "f86",
-    "group": "Pie de página",
+    "group": "Rodapé",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f87",
-    "group": "Pie de página",
+    "group": "Rodapé",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f88",
-    "group": "Pie de página",
+    "group": "Rodapé",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f89",
-    "group": "Pie de página",
+    "group": "Rodapé",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f90",
-    "group": "Pie de página",
+    "group": "Rodapé",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f91",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f92",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f93",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f94",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f95",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f96",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f97",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f98",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "f99",
-    "group": "Barra móvil y sacola",
+    "group": "Barra móvel e sacola",
     "type": "text",
     "label": "Texto"
   },
   {
     "key": "msg0",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg1",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg2",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg3",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg4",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg5",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg6",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg7",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg8",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg9",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg10",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg11",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg12",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg13",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg14",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   },
   {
     "key": "msg15",
-    "group": "Sacola y pedidos",
+    "group": "Sacola e pedidos",
     "type": "text",
-    "label": "Mensaje del catálogo / sacola"
+    "label": "Mensagem do catálogo / sacola"
   }
 ]
