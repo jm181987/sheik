@@ -37,6 +37,16 @@ export function createServer(db,{password,secure=true}){
  if(path==='/api/session'&&req.method==='GET')return send(200,{csrf:session.csrf});
  if(path==='/api/logout'&&req.method==='POST'){sessions.delete(token);return send(200,{ok:true},undefined,{'Set-Cookie':cookie('',0)})}
  if(path==='/api/content'&&req.method==='GET')return send(200,{...await db.get(),fields});
+ const productPath=path.match(/^\/api\/products\/([a-zA-Z0-9_-]{1,80})$/);
+ if(productPath && req.method==='DELETE'){
+   const current=await db.get();
+   const conflict=()=>send(409,{error:'O catálogo mudou. Copie suas alterações e recarregue a página.'});
+   if(req.headers['x-content-revision']!==String(current.revision))return conflict();
+   const products=current.data.products.filter(p=>p.id!==productPath[1]);
+   if(products.length===current.data.products.length)return send(404,{error:'Produto não encontrado.'});
+   const saved=await db.save({...current.data,products},current.revision);
+   return saved?send(200,{revision:saved.revision}):conflict();
+ }
  if(path==='/api/content'&&req.method==='PUT'){
  let v,data;try{v=await body();if(!Number.isSafeInteger(v.revision))throw Error('Revisão inválida');data=validate(v.data)}catch(e){return send(400,{error:e instanceof SyntaxError?'JSON inválido':e.message})}
  const saved=await db.save(data,v.revision);return saved?send(200,saved):send(409,{error:'Outro administrador publicou alterações. Recarregue a página antes de publicar.'})

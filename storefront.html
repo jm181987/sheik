@@ -617,6 +617,18 @@ function renderCart(){
 }
 renderCart();
 
+if ('BroadcastChannel' in window) {
+  const updates = new BroadcastChannel('sheik-products');
+  updates.onmessage = ({data}) => {
+    const index = PRODUCTS.findIndex(p => p.id === data?.deleted);
+    if (index < 0) return;
+    PRODUCTS.splice(index, 1);
+    cart.delete(data.deleted);
+    renderProducts(document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter || 'todos');
+    renderCart();
+  };
+}
+
 document.addEventListener("click", e => {
   const add = e.target.closest("[data-add]");
   if(add){

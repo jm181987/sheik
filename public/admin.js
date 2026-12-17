@@ -4,8 +4,9 @@ let data,defs,revision,csrf,dirty=false,tab='Início',query='';
 const tabs=['Início','Produtos','Categorias','Galeria','Textos','Imagens','Links'];
 const notice=(msg='')=>{$('notice').hidden=!msg;$('notice').textContent=msg};
 function changed(){dirty=true;$('state').textContent='Alterações não publicadas'}
-function clear(){dirty=false;$('state').textContent='Publicado · v'+revision}
-async function api(url,method='GET',body){const r=await fetch(url,{method,headers:{'Content-Type':'application/json','X-CSRF-Token':csrf||''},body:body===undefined?undefined:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Erro de conexão');return j}
+let publishedProducts;
+function clear(){publishedProducts=new Map(data.products.map(p=>[p.id,p.name]));dirty=false;$('state').textContent='Publicado · v'+revision}
+async function api(url,method='GET',body){const r=await fetch(url,{method,headers:{'Content-Type':'application/json','X-CSRF-Token':csrf||'',...(method==='DELETE'?{'X-Content-Revision':String(revision)}:{})},body:body===undefined?undefined:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Erro de conexão');return j}
 async function init(){const session=await api('/api/session');csrf=session.csrf;const d=await api('/api/content');data=d.data;defs=d.fields;revision=d.revision;clear();$('login').hidden=true;$('app').hidden=false;render()}
 $('loginForm').onsubmit=async ev=>{ev.preventDefault();$('loginError').textContent='';try{await api('/api/login','POST',{password:$('password').value});$('password').value='';await init()}catch(err){$('loginError').textContent=err.message}};
 $('logout').onclick=async()=>{if(dirty&&!confirm('Descartar as alterações não publicadas?'))return;try{await api('/api/logout','POST');location.reload()}catch(err){notice(err.message)}};
@@ -17,9 +18,46 @@ function picture(value,set){const img=e('img',{src:value,alt:'Prévia'});const u
 const btn=(text,fn,cls='')=>e('button',{type:'button',class:cls,onclick:fn,text});
 const uid=()=>crypto.randomUUID().replace(/-/g,'');
 function move(arr,i,d){const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];changed();render()}
+async function deleteProduct(product){
+ if($('save').disabled)return;
+ if(!publishedProducts.has(product.id)){
+   if(confirm('Descartar o novo produto “'+product.name+'”?')){
+     data.products=data.products.filter(p=>p!==product);
+     notice('Rascunho descartado.');
+     render();
+   }
+   return;
+ }
+ const name=publishedProducts.get(product.id);
+ if(!confirm('Excluir “'+name+'” da loja agora? Esta ação não pode ser desfeita.'))return;
+ $('save').disabled=true;
+ $('app').inert=true;
+ $('state').textContent='Excluindo produto…';
+ try{
+   const result=await api('/api/products/'+encodeURIComponent(product.id),'DELETE');
+   if(result.revision!==revision+1)throw Error('Resposta inválida do servidor.');
+   revision=result.revision;
+   data.products=data.products.filter(p=>p.id!==product.id);
+   publishedProducts.delete(product.id);
+   render();
+   notice('Produto “'+name+'” excluído da loja.');
+   try{
+     const channel=new BroadcastChannel('sheik-products');
+     channel.postMessage({deleted:product.id});
+     channel.close();
+   }catch{notice('Produto excluído. Atualize as abas abertas da loja.')}
+ }catch(err){
+   notice('Não foi possível confirmar a exclusão. '+err.message);
+ }finally{
+   $('app').inert=false;
+   $('save').disabled=false;
+   $('state').textContent=dirty?'Alterações não publicadas':'Publicado · v'+revision;
+   $('notice').scrollIntoView({block:'center'});
+ }
+}
 function remove(arr,i){if(arr===data.categories&&data.products.some(p=>p.cat===arr[i].id)){notice('Mova ou exclua primeiro os produtos desta categoria.');return}if(confirm('Excluir este item?')){arr.splice(i,1);changed();render()}}
 function add(){let img=data.categories[0]?.img||data.fields[defs.find(d=>d.type==='image').key];if(tab==='Produtos'){if(!data.categories.length){notice('Crie uma categoria primeiro.');return}data.products.unshift({id:uid(),name:'Novo produto',desc:'',cat:data.categories[0].id,price:10,img,active:true})}else if(tab==='Categorias')data.categories.unshift({id:uid(),name:'Nova categoria',label:'Nova categoria',subtitle:'',alt:'',img});else data.gallery.unshift({id:uid(),label:'Nova publicação',alt:'',img,url:'https://www.instagram.com/'});changed();query='';render()}
-function records(){const isP=tab==='Produtos',isC=tab==='Categorias';const arr=isP?data.products:isC?data.categories:data.gallery;const target=e('div',{class:'entries'});function show(){target.replaceChildren();arr.forEach((v,i)=>{if(query&&!(v.name||v.label).toLowerCase().includes(query.toLowerCase()))return;const set=k=>x=>v[k]=x;const title=e('h3',{text:v.name||v.label});const controls=e('div',{class:'controls'},Object.assign(btn('↑',()=>move(arr,i,-1)),{title:'Mover para cima'}),Object.assign(btn('↓',()=>move(arr,i,1)),{title:'Mover para baixo'}),btn('Excluir',()=>remove(arr,i),'danger'));const fs=[];if(isP){fs.push(input('Nome',v.name,set('name')),input('Preço (R$)',v.price,set('price'),{type:'number'}),input('Categoria',v.cat,set('cat'),{options:data.categories}),e('label',{class:'check'},e('input',{type:'checkbox',checked:v.active,onchange:ev=>{v.active=ev.target.checked;changed()}}),'Visível na loja'),input('Descrição',v.desc,set('desc'),{type:'textarea',wide:true}))}else if(isC){fs.push(input('Nome',v.name,set('name')),input('Rótulo do filtro',v.label,set('label')),input('Subtítulo',v.subtitle,set('subtitle'),{wide:true}),input('Texto alternativo',v.alt,set('alt'),{wide:true}))}else{fs.push(input('Título',v.label,set('label')),input('Link da publicação',v.url,set('url')),input('Texto alternativo',v.alt,set('alt'),{wide:true}))}fs.push(picture(v.img,set('img')));target.append(e('article',{class:'item'},e('img',{class:'thumb',src:v.img,alt:''}),e('div',{class:'item-details'},e('div',{class:'item-head'},title,controls),e('div',{class:'fields'},fs))))});if(!target.children.length)target.append(e('p',{class:'empty',text:'Não há itens para exibir.'}))}
+function records(){const isP=tab==='Produtos',isC=tab==='Categorias';const arr=isP?data.products:isC?data.categories:data.gallery;const target=e('div',{class:'entries'});function show(){target.replaceChildren();arr.forEach((v,i)=>{if(query&&!(v.name||v.label).toLowerCase().includes(query.toLowerCase()))return;const set=k=>x=>v[k]=x;const title=e('h3',{text:v.name||v.label});const controls=e('div',{class:'controls'},Object.assign(btn('↑',()=>move(arr,i,-1)),{title:'Mover para cima'}),Object.assign(btn('↓',()=>move(arr,i,1)),{title:'Mover para baixo'}),btn('Excluir',()=>isP?deleteProduct(v):remove(arr,i),'danger'));const fs=[];if(isP){fs.push(input('Nome',v.name,set('name')),input('Preço (R$)',v.price,set('price'),{type:'number'}),input('Categoria',v.cat,set('cat'),{options:data.categories}),e('label',{class:'check'},e('input',{type:'checkbox',checked:v.active,onchange:ev=>{v.active=ev.target.checked;changed()}}),'Visível na loja'),input('Descrição',v.desc,set('desc'),{type:'textarea',wide:true}))}else if(isC){fs.push(input('Nome',v.name,set('name')),input('Rótulo do filtro',v.label,set('label')),input('Subtítulo',v.subtitle,set('subtitle'),{wide:true}),input('Texto alternativo',v.alt,set('alt'),{wide:true}))}else{fs.push(input('Título',v.label,set('label')),input('Link da publicação',v.url,set('url')),input('Texto alternativo',v.alt,set('alt'),{wide:true}))}fs.push(picture(v.img,set('img')));target.append(e('article',{class:'item'},e('img',{class:'thumb',src:v.img,alt:''}),e('div',{class:'item-details'},e('div',{class:'item-head'},title,controls),e('div',{class:'fields'},fs))))});if(!target.children.length)target.append(e('p',{class:'empty',text:'Não há itens para exibir.'}))}
  const search=e('input',{placeholder:'Buscar…',value:query,oninput:ev=>{query=ev.target.value;show()}});show();return e('div',{},e('div',{class:'toolbar'},search,btn('＋ '+(isP?'Novo produto':isC?'Nova categoria':'Nova publicação'),add,'primary')),target)
 }
 function editor(type){const groups=new Map();for(const f of defs.filter(f=>f.type===type)){if(!groups.has(f.group))groups.set(f.group,[]);groups.get(f.group).push(f)}return e('div',{},...Array.from(groups,([group,items])=>e('section',{class:'panel'},e('h2',{text:group}),e('div',{class:'section-fields'},items.map(f=>type==='image'?e('div',{},e('p',{class:'muted',text:f.label}),picture(data.fields[f.key],v=>data.fields[f.key]=v)):input(type==='link'?f.label:f.label==='Texto'?'Texto da seção':f.label,data.fields[f.key],v=>data.fields[f.key]=v,{type:type==='text'?'textarea':'text',wide:true}))))))}
