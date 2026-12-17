@@ -289,6 +289,14 @@ footer p{margin:5px 0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+.legal-footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;text-align:center}
+.legal-identity,.legal-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 16px}
+.legal-identity p{margin:0;overflow-wrap:anywhere}
+.legal-links button{background:none;border:0;color:var(--gold-soft);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+.legal-dialog{width:min(680px,calc(100% - 32px));max-height:80vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.legal-dialog::backdrop{background:rgba(0,0,0,.75)}
+.legal-dialog h2{font-size:1.5rem;margin:0 44px 16px 0}
+.legal-close{float:right;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;font-size:24px}
 </style>
 </head>
 <body>
@@ -484,17 +492,17 @@ footer p{margin:5px 0}
     </nav>
   </div>
 
-  <div class="wrap" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--line)">
-    <h2 style="font-size:1.3rem;margin-bottom:16px">Área legal</h2>
-    {{LEGALIDENTITY}}
-    <details id="legal-privacidade" style="border-bottom:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;color:var(--gold-soft);font-weight:800;padding:8px 0">Política de Privacidade</summary><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto1}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></details>
-    <details id="legal-termos" style="border-bottom:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;color:var(--gold-soft);font-weight:800;padding:8px 0">Termos de Uso e Compra</summary><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto2}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></details>
-    <details id="legal-cookies" style="border-bottom:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;color:var(--gold-soft);font-weight:800;padding:8px 0">Política de Cookies</summary><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto3}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></details>
-    <details id="legal-trocas" style="border-bottom:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;color:var(--gold-soft);font-weight:800;padding:8px 0">Trocas, Devoluções e Reembolsos</summary><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto4}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></details>
-    <details id="legal-entrega" style="border-bottom:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;color:var(--gold-soft);font-weight:800;padding:8px 0">Pagamento e Entrega</summary><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto5}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></details>
-    <details id="legal-atendimento" style="border-bottom:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;color:var(--gold-soft);font-weight:800;padding:8px 0">Identificação e Atendimento</summary><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto6}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></details>
+  <div class="wrap legal-footer">
+    <div class="legal-identity">{{LEGALIDENTITY}}</div>
+    <nav class="legal-links" aria-label="Área legal"><button type="button" data-legal="legal-privacidade">Privacidade</button><button type="button" data-legal="legal-termos">Termos de uso</button><button type="button" data-legal="legal-cookies">Cookies</button><button type="button" data-legal="legal-trocas">Trocas e devoluções</button><button type="button" data-legal="legal-entrega">Pagamento e entrega</button><button type="button" data-legal="legal-atendimento">Atendimento</button></nav>
   </div>
 </footer>
+<dialog class="legal-dialog" id="legal-privacidade" aria-labelledby="legal-privacidade-title"><form method="dialog"><button class="legal-close" aria-label="Fechar">×</button></form><h2 id="legal-privacidade-title">Política de Privacidade</h2><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto1}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></dialog>
+<dialog class="legal-dialog" id="legal-termos" aria-labelledby="legal-termos-title"><form method="dialog"><button class="legal-close" aria-label="Fechar">×</button></form><h2 id="legal-termos-title">Termos de Uso e Compra</h2><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto2}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></dialog>
+<dialog class="legal-dialog" id="legal-cookies" aria-labelledby="legal-cookies-title"><form method="dialog"><button class="legal-close" aria-label="Fechar">×</button></form><h2 id="legal-cookies-title">Política de Cookies</h2><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto3}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></dialog>
+<dialog class="legal-dialog" id="legal-trocas" aria-labelledby="legal-trocas-title"><form method="dialog"><button class="legal-close" aria-label="Fechar">×</button></form><h2 id="legal-trocas-title">Trocas, Devoluções e Reembolsos</h2><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto4}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></dialog>
+<dialog class="legal-dialog" id="legal-entrega" aria-labelledby="legal-entrega-title"><form method="dialog"><button class="legal-close" aria-label="Fechar">×</button></form><h2 id="legal-entrega-title">Pagamento e Entrega</h2><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto5}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></dialog>
+<dialog class="legal-dialog" id="legal-atendimento" aria-labelledby="legal-atendimento-title"><form method="dialog"><button class="legal-close" aria-label="Fechar">×</button></form><h2 id="legal-atendimento-title">Identificação e Atendimento</h2><p style="line-height:1.75;max-width:90ch;white-space:pre-line">{{legalTexto6}}</p><p><a href="{{f23}}" target="_blank" rel="noopener noreferrer">Canal de atendimento da loja</a></p></dialog>
 
 <!-- Barra inferior no móvil / botão flutuante no desktop -->
 <nav id="bottomBar" aria-label="Ações rápidas">
@@ -707,6 +715,7 @@ function hideIntro(){ intro.classList.add("hide"); }
 document.getElementById("introClose").addEventListener("click", hideIntro);
 intro.addEventListener("click", e => { if(e.target === intro) hideIntro(); });
 setTimeout(hideIntro, 2400);
+document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.legal).showModal()));
 </script>
 </body>
 </html>
