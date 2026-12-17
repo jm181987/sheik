@@ -688,5 +688,71 @@
     "group": "Sacola e pedidos",
     "type": "text",
     "label": "Mensagem do catálogo / sacola"
+  },
+  {
+    "key": "legalRazao",
+    "group": "Área legal",
+    "type": "text",
+    "label": "Razão social"
+  },
+  {
+    "key": "legalCnpj",
+    "group": "Área legal",
+    "type": "text",
+    "label": "CNPJ"
+  },
+  {
+    "key": "legalEndereco",
+    "group": "Área legal",
+    "type": "text",
+    "label": "Endereço comercial completo"
+  },
+  {
+    "key": "legalEmail",
+    "group": "Área legal",
+    "type": "text",
+    "label": "E-mail oficial"
+  },
+  {
+    "key": "legalWhats",
+    "group": "Área legal",
+    "type": "text",
+    "label": "WhatsApp comercial"
+  },
+  {
+    "key": "legalTexto1",
+    "group": "Área legal",
+    "type": "text",
+    "label": "Política de Privacidade"
+  },
+  {
+    "key": "legalTexto2",
+    "group": "Área legal",
+    "type": "text",
+    "label": "Termos de Uso e Compra"
+  },
+  {
+    "key": "legalTexto3",
+    "group": "Área legal",
+    "type": "text",
+    "label": "Política de Cookies"
+  },
+  {
+    "key": "legalTexto4",
+    "group": "Área legal",
+    "type": "text",
+    "label": "Trocas, Devoluções e Reembolsos"
+  },
+  {
+    "key": "legalTexto5",
+    "group": "Área legal",
+    "type": "text",
+    "label": "Pagamento e Entrega"
+  },
+  {
+    "key": "legalTexto6",
+    "group": "Área legal",
+    "type": "text",
+    "label": "Identificação e Atendimento"
   }
 ]
